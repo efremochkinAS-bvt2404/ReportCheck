@@ -50,6 +50,8 @@
 
 ### Frontend: упрощённый FSD
 
+Сейчас `src/main.tsx` оборачивает `app/App.tsx` в ThemeProvider и подключает CssBaseline. Тема и глобальные стили находятся в `app/providers/theme.ts`. Ниже показана целевая структура.
+
     src/
       app/
         router/              таблица маршрутов и guards
@@ -237,6 +239,8 @@ API-роуты отвечают за HTTP и валидацию; сервисы 
 - OWASP CSRF Prevention: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
 
 ## 6. Настройки и запуск
+
+Сейчас доступен только frontend (см. [README](../README.md)). Прокси, API и БД ниже описаны для следующих этапов.
 
 Frontend: localhost:5173, Vite proxy: /api → localhost:8000. Backend FastAPI/Uvicorn: localhost:8000, Swagger /docs. PostgreSQL — локальный сервер, отдельная БД reportcheck; тесты используют отдельную тестовую БД. Настройки через окружение и .env.example без секретов: DATABASE_URL, JWT_SECRET, ACCESS_TOKEN_TTL_MINUTES, REFRESH_TOKEN_TTL_DAYS, APP_ENV, TRUSTED_ORIGINS. В реальном .env — локальные значения, не коммитить. Миграции Alembic — единый механизм создания таблиц, не смешивать с ручным созданием на каждом запуске. На первом шаге проверяем окружение, инициализируем Git и .gitignore, создаём frontend и Python-окружение backend/.venv. Серверные зависимости и PostgreSQL подключаем в ЛР2; ненужные пока пакеты не устанавливаем. Зафиксировать lockfile npm и версии Python-пакетов при установке.
 
