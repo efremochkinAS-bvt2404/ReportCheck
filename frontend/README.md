@@ -1,75 +1,9 @@
-# React + TypeScript + Vite
+﻿# ReportCheck • frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Запуск из frontend после настройки [API и PostgreSQL](../README.md) — npm ci, затем npm run dev -- --strictPort. Используйте http://localhost:5173. Проверки выполняют npm run lint и npm run build.
 
-Currently, two official plugins are available:
+В упрощённой FSD-структуре app содержит маршруты, макеты, тему и восстановление сессии. В pages находятся стартовая страница, формы входа и регистрации, редактор, проверка и списки. В features вынесены загрузка DOCX и подтверждение удаления, в entities — типы, контекст пользователя и общий результат. shared/api.ts выполняет запросы, объединяет одновременные обновления токена и обрабатывает ошибки.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Стартовая страница / ведёт на /check. Для гостя открывается /login с переходом на /register. После регистрации требуется явный вход. Приватная шапка содержит проверку, шаблоны и историю. На мобильном экране ссылки переходят во второй ряд. Выход доступен в меню аккаунта.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+В /templates доступны создание через /templates/new и изменение через /templates/:id/edit. Импорт заполняет редактируемую форму, сохранение открывает проверку с выбранным шаблоном. /history и /history/:id показывают список и снимок проверки. Неизвестный адрес открывает 404. Стартовая карточка иллюстративная. Остальные экраны используют /api/v1.

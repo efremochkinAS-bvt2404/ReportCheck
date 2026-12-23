@@ -1,11 +1,10 @@
-import Typography from '@mui/material/Typography'
+import { BrowserRouter } from 'react-router-dom'
+import { AppRoutes } from './router/routes'
 
 export default function App() {
   return (
-    <main>
-      <Typography variant="h1" sx={{ py: 6, textAlign: 'center' }}>
-        ReportCheck
-      </Typography>
-    </main>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   )
 }

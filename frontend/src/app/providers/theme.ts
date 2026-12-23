@@ -13,6 +13,12 @@ export const theme = createTheme({
     h1: { fontSize: '2rem', fontWeight: 700 },
   },
   components: {
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      styleOverrides: {
+        root: { textTransform: 'none', fontWeight: 600, borderRadius: 9, paddingInline: 22 },
+      },
+    },
     MuiCssBaseline: {
       styleOverrides: {
         '#root': { minHeight: '100dvh' },
